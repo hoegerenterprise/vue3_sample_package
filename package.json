@@ -1,0 +1,33 @@
+{
+  "name": "@scope/monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Vue3 micro-frontend architecture with pluggable packages",
+  "workspaces": [
+    "packages/*",
+    "playground"
+  ],
+  "scripts": {
+    "dev": "pnpm --filter playground dev",
+    "build": "pnpm build:core && pnpm build:frame && pnpm build:content",
+    "build:core": "pnpm --filter @scope/core build",
+    "build:frame": "pnpm --filter @scope/frame build",
+    "build:content": "pnpm --filter @scope/content-template build",
+    "build:playground": "pnpm --filter playground build",
+    "type-check": "pnpm -r type-check",
+    "clean": "pnpm -r clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "@vue/tsconfig": "^0.8.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.4",
+    "vite-plugin-dts": "^4.3.0",
+    "vue-tsc": "^3.1.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

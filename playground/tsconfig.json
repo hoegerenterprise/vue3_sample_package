@@ -1,0 +1,17 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@scope/core": ["../packages/core/src"],
+      "@scope/core/*": ["../packages/core/src/*"],
+      "@scope/frame": ["../packages/frame/src"],
+      "@scope/frame/*": ["../packages/frame/src/*"],
+      "@scope/content-template": ["../packages/content-template/src"],
+      "@scope/content-template/*": ["../packages/content-template/src/*"]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
