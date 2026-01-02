@@ -18,12 +18,7 @@ const apiClient = createApiClient(apiConfig)
 console.log('[Playground] Creating router...')
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [
-    {
-      path: '/',
-      redirect: '/'
-    }
-  ]
+  routes: []
 })
 
 // 3. Install frame plugin (provides layout, theme, plugin registry)
